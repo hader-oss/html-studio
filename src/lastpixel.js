@@ -3,7 +3,7 @@ import * as P from './patcher.js';
 import { Mover } from './mover.js';
 import DSFIND_SRC from './ds-find.min.js';
 import { Thumbs } from './thumbs.js';
-import { findSlideLinks } from './links.js';
+import { findSlideLinks, scriptsIn } from './links.js';
 import { colourPanel } from './colour-ui.js';
 import { features } from './features.js';
 import { extras } from './extras.js';
@@ -496,8 +496,7 @@ function pageLike() {
         '.slides,#impress,.impress,.bespoke-parent,deck-slide,section[data-state]'))
       return false;
     const src = (A.S && A.S.text) || '';
-    for (const m of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/gi))
-      if (/slide/i.test(m[1])) return false;
+    for (const [, js] of scriptsIn(src)) if (/slide/i.test(js)) return false;
     return true;
   } catch (e) { return false; }
 }
@@ -666,8 +665,8 @@ function renderRailHead() {
     return;
   }
   if (A.navPending) {
-    box.innerHTML = '<span class="pill' + (d.best && d.best !== 'high' ? ' ' + d.best : '') + '">' +
-      plural(d.count || 0, 'slide') + '</span>' + ' <span class="conf">' +
+    box.innerHTML = '<span class="pill' + (d.best && d.best !== 'high' ? ' ' + escHtml(d.best) : '') + '">' +
+      plural(+d.count || 0, 'slide') + '</span>' + ' <span class="conf">' +
       (d.best && d.best !== 'high' ? 'not sure' : 'checking') + '</span>' + '<div class="via" id="navProg">' +
       'Getting slide previews ready...' + '</div>';
     $('adapterBox').hidden = true;
@@ -683,9 +682,9 @@ function renderRailHead() {
     (d.nav && d.nav.method ? '; navigation: ' + d.nav.method + (d.nav.detail ? ' ' + d.nav.detail : '') : '') +
     ((d.reasons || []).length ? '; ' + d.reasons.join('; ') : '');
   $('app').classList.toggle('onePage', !!d.page);
-  box.innerHTML = '<span class="pill ' + d.confidence + '">' +
-    (d.page ? 'One page' : plural((A.pendDel && A.pendDel.size ? A.slides.length : d.count) || 0, 'slide')) +
-    '</span>' + (d.confidence !== 'high' ? ' <span class="conf">' + word + '</span>' : '') +
+  box.innerHTML = '<span class="pill ' + escHtml(d.confidence) + '">' +
+    (d.page ? 'One page' : plural(+(A.pendDel && A.pendDel.size ? A.slides.length : d.count) || 0, 'slide')) +
+    '</span>' + (d.confidence !== 'high' ? ' <span class="conf">' + escHtml(word) + '</span>' : '') +
     (how ? '<div class="via" title="' + escHtml(tech) + '">' + escHtml(how) + '</div>' : '') +
     (d.confidence !== 'high' ? '<a id="fixSlides" href="#" role="button">Fix with AI or an adapter</a>' : '');
   const fx = $('fixSlides');
@@ -5741,7 +5740,7 @@ function parseDraft(u8) {
   if (!mark) return null;
   const k = mark.index;
   let m = null;
-  try { m = JSON.parse(s.slice(k + mark[0].length).replace(/\s*-->\s*$/, '')); } catch (e) { return null; }
+  try { const tail = s.slice(k + mark[0].length).trimEnd(); m = JSON.parse(tail.endsWith('-->') ? tail.slice(0, -3) : tail); } catch (e) { return null; }
   if (!m || typeof m.len !== 'number' || m.len !== from + k) return null;
   return { bytes: u8.slice(0, m.len), meta: m };
 }
@@ -6135,7 +6134,7 @@ function renderChatContext() {
   }
   const D = describe(A.sel);
   ctx.innerHTML = '<b>' + escHtml(A.name) + '</b>' +
-    (A.det && A.det.count ? ', slide ' + (A.cur + 1) + ' of ' + A.det.count : '') + '<br>' +
+    (A.det && A.det.count ? ', slide ' + (A.cur + 1) + ' of ' + +A.det.count : '') + '<br>' +
     (A.sel ? 'Selected: ' + partWord(A.sel) +
         (D && D.kind === 'script'
             ? (FX && FX.owns(A.sel) ? ' (new text box, not baked yet)' : ' (made by a script)') : '')
@@ -6165,7 +6164,7 @@ function handOff(el, what, typed) {
   const ask = $('ask'), hk = (what || '') + '|' + (typed || '');
   if (!ask.value.trim() || (el && A.askFor && A.askFor !== el) || (ask.value === A.askAuto && A.askWhat !== hk)) {
     A.askWhat = hk;
-    const m = /^([^(]*?)\s*(?:\((.*)\))?$/.exec(what || 'editing'), V = {
+    const w = (what || 'editing').trimEnd(), at = w.endsWith(')') ? w.indexOf('(') : -1, V = {
       deleting: 'delete',
       duplicating: 'duplicate',
       moving: 'move',
@@ -6178,7 +6177,7 @@ function handOff(el, what, typed) {
     };
     ask.value = typed ? 'Please change this text to read "' +
       wordsOf(new DOMParser().parseFromString(typed, 'text/html').body, 5000) + '".' : 'Please ' +
-      m[1].replace(/\w+ing\b/g, x => V[x] || x) + ' this part safely' + (m[2] ? '; ' + m[2] : '') + '.';
+      (at < 0 ? w : w.slice(0, at).trimEnd()).replace(/\w+/g, x => (x.endsWith('ing') && V[x]) || x) + ' this part safely' + (at < 0 || at === w.length - 2 ? '' : '; ' + w.slice(at + 1, -1)) + '.';
     A.askAuto = ask.value;
   }
   if (el) A.askFor = el;

@@ -214,19 +214,16 @@ export function curRaw(S, v) { const k = 'lit:' + v.lit; return S.state.has(k) ?
 export function curVal(S, v) { const r = curRaw(S, v); return v.type === 'number' ? +r : r; }
 
 export function parseShown(text) {
-  const s = String(text).replace(/\u2212/g, '-'),
-    m = /^(\s*[^\d\-.]*?)(-?(?:\d[\d,\u00A0\u202F]*\d|\d)?(?:\.\d+)?)([^\d]*)$/.exec(s);
-  if (!m || !/\d/.test(m[2]) || m[2] === '-') return null;
-  const core = m[2];
+  const s = String(text).replace(/\u2212/g, '-'), pre = /^[^\d\-.]*/.exec(s)[0],
+    m = /^(-?(?:\d[\d,\u00A0\u202F]*\d|\d)?(?:\.\d+)?)([^\d]*)$/.exec(s.slice(pre.length));
+  if (!m || !/\d/.test(m[1])) return null;
+  const core = m[1];
   if (/[,\u00A0\u202F]/.test(core) && !/^-?\d{1,3}(?:[,\u00A0\u202F]\d{3})+(?:\.\d+)?$/.test(core))
     return null;
-  if (/-/.test(m[1]) || /\d/.test(m[3])) return null;
   const clean = core.replace(/[,\u00A0\u202F]/g, ''), num = +clean;
   if (!isFinite(num)) return null;
   return {
-    pre: m[1],
-    core,
-    suf: m[3],
+    pre, core, suf: m[2],
     clean,
     num,
     group: /[,\u00A0\u202F]/.test(core) ? core.match(/[,\u00A0\u202F]/)[0] : (Math.abs(num) >= 1000 ? '' : null),

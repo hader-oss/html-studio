@@ -21,7 +21,7 @@ export function sniffDeclaredCharset(bytes) {
   while ((m = re.exec(head))) {
     const tag = m[0];
     if (tag.startsWith('<!--')) continue;
-    const a = /\bcharset\s*=\s*["']?\s*([^\s"'>;\/]+)/i.exec(tag);
+    const a = /\bcharset\s*=\s*(?:["']\s*)?([^\s"'>;\/]+)/i.exec(tag);
     if (a) {
       let e = normLabel(a[1]);
       if (!e) continue;
@@ -319,10 +319,10 @@ export function renderState(S) {
 }
 
 const ENT_RE = /&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);/y;
-const STRAY_END = /<\/[A-Za-z][^>]*>/y;
+const STRAY_END = /<\/[A-Za-z]/y;
 
 export function htmlUnits(raw, base = 0, data = false) {
-  const u = [];
+  const u = [], last = raw.lastIndexOf('>');
   for (let i = 0; i < raw.length;) {
     const c = raw.charCodeAt(i);
     if (c === 38) {
@@ -343,12 +343,12 @@ export function htmlUnits(raw, base = 0, data = false) {
       i += n;
       continue;
     }
-    if (data && c === 60) {
+    if (data && c === 60 && last > i) {
       STRAY_END.lastIndex = i;
-      const m = STRAY_END.exec(raw);
-      if (m) {
-        u.push({ s: base + i, e: base + i + m[0].length, d: '' });
-        i += m[0].length;
+      if (STRAY_END.test(raw)) {
+        const n = raw.indexOf('>', i) + 1 - i;
+        u.push({ s: base + i, e: base + i + n, d: '' });
+        i += n;
         continue;
       }
     }
@@ -922,7 +922,7 @@ export class Session {
     return { start: at, end: at, text: ' ' + name + '=' + q };
   }
   removeDuplicate(scope) {
-    const m = /(.*?)(c\d+)\/$/.exec(scope);
+    const m = /^(.*?)(c\d+)\/$/.exec(scope);
     this._set(m[1] + 'dup:' + m[2], undefined, 'remove duplicate');
   }
   patches() { return finalize(this._patches(''), this.text); }
@@ -1043,7 +1043,7 @@ export class Session {
       }
     if (best.length > 1 && best.every(m => m.full) && hint.occurrence != null && hint.liveCount === best.length) {
       best.sort((p, q) => p.x.c.start - q.x.c.start || p.at - q.at);
-      best = [Object.assign(best[hint.occurrence], { guess: true })];
+      best = [Object.assign(best[+hint.occurrence], { guess: true })];
     }
     {
       const alnum = s => (s.match(/[\p{L}\p{N}]/gu) || []).length, wch = c => !!c && /[\p{L}\p{N}_]/u.test(c);

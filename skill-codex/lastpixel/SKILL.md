@@ -42,7 +42,7 @@ Tell the user, once: it works in Chrome and Edge (Firefox and Safari lack the fi
 The user copies it from LastPixel's AI panel (Ask AI). It looks like:
 
 ```
-LastPixel request (v2.3)
+LastPixel request (v2.3.1)
 Deck file: q3-review.html (2.10 MB, utf-8, LF)
 Slide: 4 of 12 (...)
 Unsaved LastPixel edits: none

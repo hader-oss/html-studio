@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- Fixed: in a deck with very long or broken code, deleting, moving or copying a slide could freeze the editor for several seconds. It no longer waits.
+- What the slide finder reports about a deck is always shown as plain text.
+
 ## 2.3.0
 
 - **HTML Studio is now LastPixel.** It is the same editor under a new name. Decks edited before, unsaved edits kept for recovery and requests copied from an older version all still work.

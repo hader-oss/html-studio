@@ -1,9 +1,23 @@
 // Finds links between slides.
+/** The scripts written in a page, each as [attributes, code]. One pass, however long or broken the page is. */
+export function scriptsIn(t) {
+  const out = [], open = /<script\b/gi, end = /<\/script(?=[\s/>])/gi;
+  while (open.exec(t)) {
+    const from = t.indexOf('>', open.lastIndex);
+    end.lastIndex = from + 1;
+    const e = from < 0 ? null : end.exec(t), to = e ? t.indexOf('>', end.lastIndex) : -1;
+    if (to < 0) break;
+    out.push([t.slice(open.lastIndex, from), t.slice(from + 1, e.index)]);
+    open.lastIndex = to + 1;
+  }
+  return out;
+}
+
 export function findSlideLinks(t, n) {
   const out = [], line = i => t.slice(0, i).split('\n').length, esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   let code = '';
-  for (const m of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/gi))
-    if (!/\btype\s*=\s*["']?[^"'\s>]*(json|template|plain|html|x-)/i.test(m[1])) code += m[2] + '\n';
+  for (const [attrs, js] of scriptsIn(t))
+    if (!/\btype\s*=\s*["']?[^"'\s>]*(json|template|plain|html|x-)/i.test(attrs)) code += js + '\n';
   for (const m of t.matchAll(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi))
     code += m[1].slice(1, -1) + '\n';
   const use = new Map(), ok = (v, base) => /^\d{1,3}$/.test(v) &&
@@ -38,7 +52,8 @@ export function findSlideLinks(t, n) {
     use.set(name, [r, base]);
     return use.get(name);
   };
-  const hashNav = /location\.hash|hashchange|location\.href[^;]*#/.test(code);
+  const hashNav = /location\.hash|hashchange/.test(code) ||
+    code.split(';').some(s => s.includes('location.href') && s.includes('#', s.indexOf('location.href')));
   for (const m of t.matchAll(/<[a-z][\w-]*\b[^>]*?\sdata-(goto|go|slide|to|target|page|index)\s*=\s*(["'])(\d{1,3})\2/gi)) {
     const name = m[1].toLowerCase(), [u, base] = navUse(name), tag = m[0];
     if (!ok(m[3], base)) continue;

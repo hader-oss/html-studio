@@ -1,4 +1,5 @@
 // Pictures, the right-click menu and keyboard editing.
+import { scriptsIn } from './links.js';
 import { textbar } from './textbar.js';
 const SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|META|LINK|HEAD|BR|WBR|SOURCE|TRACK)$/;
 const MEDIA = /^(IMG|SVG|VIDEO|CANVAS|PICTURE|IFRAME|OBJECT|EMBED)$/i;
@@ -380,16 +381,7 @@ export function extras(S) {
     return null;
   }
   const mediaWord = m => m.tagName === 'VIDEO' ? 'video' : 'audio';
-  function scriptText() {
-    try {
-      const t = A.S.text;
-      let out = '';
-      const re = /<script\b[^>]*>([\s\S]*?)<\/script(?:[\s/][^>]*)?>/gi;
-      let x;
-      while ((x = re.exec(t))) out += x[1] + '\n';
-      return out;
-    } catch (e) { return ''; }
-  }
+  function scriptText() { return scriptsIn((A.S && A.S.text) || '').map(s => s[1] + '\n').join(''); }
   const CUE = /addCue|TextTrack|cuechange|\.cues\b|data-cue|currentTime\s*(?:[<>]=?|===?)|(?:[<>]=?|===?)\s*\w+\.currentTime/;
   function mediaWhy(m) {
     if (isScriptMade(m))
@@ -801,7 +793,7 @@ export function extras(S) {
         }
     }
     const run = S.lo().cur(), text = run ? run.text
-      : (el.innerText || el.textContent || '').replace(/\s+\n/g, '\n').trim();
+      : (el.innerText || el.textContent || '').replace(/\s+/g, s => s.lastIndexOf('\n') > 0 ? s.slice(s.lastIndexOf('\n')) : s).trim();
     let html = '';
     if (!run)
       try {

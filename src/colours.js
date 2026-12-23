@@ -406,8 +406,9 @@ export function slideColors(doc, slide, scan, idOf, norm) {
 export function baseOf(c) {
   let m = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(c);
   if (m) return { k: m[1] + ',' + m[2] + ',' + m[3], a: m[4] == null ? 1 : +m[4] };
-  m = /^(.*?)\s*\/\s*([\d.]+)\)$/.exec(c);
-  return m ? { k: m[1] + ')', a: +m[2] } : { k: c, a: 1 };
+  const at = c.lastIndexOf('/');
+  m = at < 0 ? null : /^([\d.]+)\)$/.exec(c.slice(at + 1).trimStart());
+  return m ? { k: c.slice(0, at).trimEnd() + ')', a: +m[1] } : { k: c, a: 1 };
 }
 
 export function groupSwatches(sw) {
@@ -544,8 +545,8 @@ export function applyLive(doc, op, srcText, rec) {
   if (op.op === 'attr') { if (rec) rec.touch(el, op.name); el.setAttribute(op.name, op.value); }
   else {
     if (rec) rec.touch(el, 'style');
-    const m = /^(.*?)\s*(!\s*important)?\s*$/i.exec(op.value);
-    el.style.setProperty(op.prop, m[1], m[2] ? 'important' : '');
+    const v = String(op.value).trimEnd(), m = /!\s*important$/i.exec(v);
+    el.style.setProperty(op.prop, m ? v.slice(0, m.index).trimEnd() : v, m ? 'important' : '');
   }
 }
 

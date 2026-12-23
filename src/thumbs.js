@@ -338,9 +338,8 @@ export class Thumbs {
     li.dataset.i = i;
     li.tabIndex = i ? -1 : 0;
     li.setAttribute('role', 'option');
-    li.innerHTML = '<span class="n">' + (i + 1) +
-      '</span><span class="thumb"><span class="card"><b></b></span><button class="tmore" tabindex="-1" aria-haspopup="menu" aria-label="Slide ' +
-      (i + 1) + ' actions" title="Delete, duplicate or move this slide"><svg viewBox="0 0 16 16">' +
+    li.innerHTML = '<span class="n">' + (+i + 1) +
+      '</span><span class="thumb"><span class="card"><b></b></span><button class="tmore" tabindex="-1" aria-haspopup="menu" aria-label="Slide ' + (+i + 1) + ' actions" title="Delete, duplicate or move this slide"><svg viewBox="0 0 16 16">' +
       '<circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button>' +
       '</span>';
     const it = { i, li, snap: snap || null, frame: null, painted: null, visible: false, why: '' };

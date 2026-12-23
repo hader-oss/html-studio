@@ -1,4 +1,4 @@
-LastPixel v2.3. Its own code (editor, patcher, mover, slide finder, colour panel) is under the MIT License below. Then the third-party code in lastpixel.html and lastpixel-N.js, and the full licence text of each.
+LastPixel v2.3.1. Its own code (editor, patcher, mover, slide finder, colour panel) is under the MIT License below. Then the third-party code in lastpixel.html and lastpixel-N.js, and the full licence text of each.
 
 ================================
 LastPixel (MIT)
