@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-labelledby="t">
+  <title id="t">About 99% faster than Claude (I hope). 0 AI tokens per manual edit.</title>
+  <defs>
+    <linearGradient id="n" gradientUnits="userSpaceOnUse" x1="130" y1="36" x2="470" y2="140"><stop stop-color="#ff9db5"/><stop offset="1" stop-color="#ffb875"/></linearGradient>
+    <linearGradient id="z" gradientUnits="userSpaceOnUse" x1="860" y1="36" x2="945" y2="140"><stop stop-color="#ff9db5"/><stop offset="1" stop-color="#ffb875"/></linearGradient>
+  </defs>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g font-size="136" font-weight="700">
+      <text x="300" y="134" fill="url(#n)" letter-spacing="-3">~99%</text>
+      <text x="900" y="134" fill="url(#z)">0</text>
+    </g>
+    <g font-size="40" fill="#f0f6fc">
+      <text x="300" y="194">faster than Claude <tspan fill="#9198a1" font-style="italic">(i hope)</tspan></text>
+      <text x="900" y="194">AI tokens per manual edit</text>
+    </g>
+  </g>
+</svg>

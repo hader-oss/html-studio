@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LastPixel</title>
+<script>try{if(localStorage.getItem('lastpixel-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cstyle%3E.s{fill:%23111214}@media(prefers-color-scheme:dark){.s{fill:%23f1f1ef}}%3C/style%3E%3Cmask id='lgm'%3E%3Cpath fill='%23fff' d='M0 0h200v200H0z'/%3E%3Cpath d='M34 34h82v16H34z'/%3E%3Cpath stroke='%23000' stroke-width='14' d='M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z'/%3E%3C/mask%3E%3Crect x='14' y='16' width='172' height='116' rx='6' class='s' mask='url(%23lgm)'/%3E%3Cpath fill='%23d0021b' d='M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z'/%3E%3C/svg%3E">
+<!--FONT-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-samples" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="7" height="6" rx="1"/><rect x="13.5" y="4.5" width="7" height="6" rx="1"/><rect x="3.5" y="13.5" width="7" height="6" rx="1"/><rect x="13.5" y="13.5" width="7" height="6" rx="1"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 13.5 4 9l4.5-4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.5 13.5 20 9l-4.5-4.5"/><path d="M19.5 9H10a5.5 5.5 0 0 0 0 11h3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5.5 3.5 18.5 10l-5.6 1.9-2.3 5.6z"/><path d="m13 12 5 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="13" rx="1.5"/><path d="m10 8.2 4.5 2.8-4.5 2.8z"/><path d="M8 20.5h8"/></symbol>
+    <symbol id="i-parent" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke-dasharray="3 2.2"/><rect x="8" y="9.5" width="8" height="6" rx="1"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5"/><path d="M12 5v14"/><path d="M9 19h6"/></symbol>
+    <symbol id="i-dup" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5v-3a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5.5V14A1.5 1.5 0 0 0 5 15.5h3.5"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8.5 8.5"/></symbol>
+    <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12.5"/><path d="M10.5 11v6M13.5 11v6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-bake" viewBox="0 0 24 24"><mask id="dsMitt" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path transform="translate(12.6 21) rotate(24) scale(-1.12 1.12) translate(0 -6.5)" d="M-2.7 6.5V2.6L-4.9.7A1.4 1.4 0 0 1-2.9-1.3L-2.7-1.1V-3A2.7 2.7 0 0 1 2.7-3V6.5ZM-3.2 6.5h6.4v3h-6.4z" fill="#000" stroke="#000" stroke-width="3.4"/></mask><g mask="url(#dsMitt)"><path transform="translate(11.8 20.4) rotate(-25) scale(1.12) translate(0 -6.5)" d="M-2.7 6.5V2.6L-4.9.7A1.4 1.4 0 0 1-2.9-1.3L-2.7-1.1V-3A2.7 2.7 0 0 1 2.7-3V6.5ZM-2.7 4.2H2.7"/></g><path transform="translate(12.6 21) rotate(24) scale(-1.12 1.12) translate(0 -6.5)" d="M-2.7 6.5V2.6L-4.9.7A1.4 1.4 0 0 1-2.9-1.3L-2.7-1.1V-3A2.7 2.7 0 0 1 2.7-3V6.5ZM-2.7 4.2H2.7"/></symbol>
+    <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="m10.2 7.9 4.3 2.6-4.3 2.6z"/><path d="M12 16.5v3M8 20.5h8"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15"/></symbol>
+    <symbol id="i-rail" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.5 4.5v15M5.8 8h1.6M5.8 11h1.6M5.8 14h1.6"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 200 200"><g stroke="none"><mask id="lgm"><path fill="#fff" d="M0 0h200v200H0z"/><path d="M34 34h82v16H34z"/><path stroke="#000" stroke-width="14" d="M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z"/></mask><rect x="14" y="16" width="172" height="116" rx="6" fill="currentColor" mask="url(#lgm)"/><path fill="#d0021b" d="M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z"/></g></symbol>
+  </defs>
+</svg>
+<div id="app">
+  <header id="bar">
+    <div class="pin"><div class="brand" title="LastPixel"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>LastPixel</span></div>
+    <button id="bRail" class="tb on" data-tip="Hide the slides list (Ctrl+Alt+1)" aria-label="Slides list" aria-controls="rail" aria-expanded="true"><svg><use href="#i-rail"/></svg></button>
+    <div class="tgroup">
+      <button id="bOpen" class="tb lab" data-tip="Open a deck (Ctrl+O)" aria-label="Open a deck"><svg><use href="#i-open"/></svg><span>Open</span></button>
+      <button id="bSamples" class="tb lab" data-tip="Open one of the sample decks" aria-label="Samples" aria-haspopup="menu" aria-expanded="false" hidden><svg><use href="#i-samples"/></svg><span>Samples</span></button>
+    </div>
+    <div class="docinfo"><span id="fname" class="fname">No deck open</span><span id="count" class="count" data-tip="Edits not baked into the file yet">0 edits</span></div></div>
+    <span class="grow"></span>
+    <div class="tgroup">
+      <button id="bUndo" class="tb" data-tip="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg></button>
+      <button id="bRedo" class="tb" data-tip="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg><use href="#i-redo"/></svg></button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" role="group" aria-label="Mode"><button id="bEdit" class="tb lab on" data-tip="Edit: click to select, double-click to type, drag to move" aria-pressed="true"><svg><use href="#i-edit"/></svg><span>Edit</span></button><button id="bPreview" class="tb lab" data-tip="Preview: clicks and keys go to the deck" aria-pressed="false"><svg><use href="#i-play"/></svg><span>Preview</span></button></div>
+    <span class="sep"></span>
+    <div class="tgroup">
+      <button id="bParent" class="tb" data-tip="Select the box around the selection (Alt+Up)" aria-label="Select parent" disabled><svg><use href="#i-parent"/></svg></button>
+      <button id="bText" class="tb" data-tip="Type in the selection (Enter or double-click)" aria-label="Type" disabled><svg><use href="#i-type"/></svg></button>
+      <button id="bDup" class="tb" data-tip="Duplicate (Ctrl+D)" aria-label="Duplicate" disabled><svg><use href="#i-dup"/></svg></button>
+      <button id="bImg" class="tb" data-tip="Replace this image" aria-label="Replace image" disabled><svg><use href="#i-img"/></svg></button>
+      <button id="bDel" class="tb" data-tip="Delete (Del)" aria-label="Delete" disabled><svg><use href="#i-del"/></svg></button>
+    </div>
+    <span class="sep"></span>
+    <button id="bReload" class="tb" data-tip="Reload from disk (after the AI edited the file)" aria-label="Reload from disk" disabled><svg><use href="#i-reload"/></svg></button>
+    <button id="bPresent" class="tb lab" data-tip="Present from this slide, full screen, with your edits as they are now (Shift+F5). Esc comes back." aria-label="Present from this slide" disabled><svg><use href="#i-present"/></svg><span>Present</span></button>
+    <button id="bBake" class="tb lab primary" data-tip="Write the edits into the HTML file (Ctrl+S)" disabled><svg><use href="#i-bake"/></svg><span id="bBakeLabel">Bake</span></button>
+    <button id="bChat" class="tb lab" data-tip="Show or hide the AI panel" aria-label="AI panel" aria-expanded="true" aria-controls="chat"><svg><use href="#i-claude"/></svg><span>AI</span></button>
+    <button id="bTheme" class="tb" data-tip="Switch to dark mode" aria-label="Dark mode" aria-pressed="false"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </header>
+  <div id="menuSamples" class="menu" role="menu" hidden></div>
+  <div id="slideMenu" class="menu" role="menu" aria-label="Slide" hidden><button role="menuitem"><span>Delete slide</span><small>Del</small></button><button role="menuitem"><span>Duplicate slide</span><small>Ctrl+D</small></button><button role="menuitem"><span>Move up</span><small>Alt+Up</small></button><button role="menuitem"><span>Move down</span><small>Alt+Down</small></button></div>
+  <main id="main">
+    <nav id="rail" aria-label="Slides">
+      <div class="railhead"><span class="rtitle">Slides</span><div id="detect" class="detect">Open a deck to see its slides.</div></div>
+      <ol id="slides" role="listbox" aria-label="Slides"></ol>
+      <div id="railNote" class="railnote" aria-live="polite"></div>
+      <div id="railLine" hidden></div>
+    </nav>
+    <div id="railGrip" role="separator" aria-orientation="vertical" aria-controls="rail" aria-label="Slides list width. Arrow keys change it, Enter hides or shows the list, double-click resets it." tabindex="0" aria-valuemin="0" aria-valuemax="480" aria-valuenow="236" data-tip="Drag to make the slides list wider or narrower. Double-click: back to the usual width."></div>
+    <section id="stage" aria-label="Slide canvas">
+      <div id="host"></div>
+      <div id="cover" hidden></div>
+      <div id="overlay"><svg id="guides" aria-hidden="true"></svg><div id="selbox"><span id="seltag"></span><i class="h rot" data-h="rot" title="Drag to rotate (Shift: 15&#176; steps)"></i><i class="h e" data-h="e"></i><i class="h s" data-h="s"></i><i class="h se" data-h="se"></i></div><span id="rotlab" class="glab" hidden></span><div id="colHi" aria-hidden="true"></div></div>
+      <div id="colours" class="colours" role="group" aria-label="Colours on this slide" hidden><span class="clab">Colours on this slide</span><div id="colRow" class="crow" role="list" aria-label="Colours"></div></div>
+      <div id="colAll" class="call" role="group" aria-label="Apply this colour to all slides?" hidden><span class="cdot" aria-hidden="true"></span><span id="colAllQ" class="cq"></span><button type="button" id="colAllYes" class="primary">Apply to all slides</button><button type="button" id="colAllNo" data-tip="Keep the change on this slide only (Esc)">Only this slide</button></div>
+      <div id="colPop" class="cpop" role="dialog" aria-label="Change a colour" hidden></div>
+      <div id="empty" class="empty">
+        <div class="ecard">
+          <h1>Edit an HTML deck</h1>
+          <p>Open a self-contained HTML deck, or drop the file here.</p>
+          <div class="row"><button id="bOpen2" class="primary big"><svg><use href="#i-open"/></svg><span>Open a deck</span></button></div>
+          <div id="emptySamples" class="esamples" hidden></div>
+          <ul class="tips small"><li><b>Click</b> to select, <b>double-click</b> to type</li><li><b>Drag</b> to move (Alt: no snapping), pull a <b>handle</b> to resize or rotate</li><li><b>Bake</b> writes your edits into the file</li></ul>
+          <p class="small muted">LastPixel sends nothing off this computer (the deck's own scripts and links may). Only open decks you trust.</p>
+          <label class="small fallback">No file dialog? Pick the file here: <input type="file" id="inFile" accept=".html,.htm,text/html"></label>
+        </div>
+      </div>
+      <div id="trust" role="status" aria-live="polite" hidden><span>This deck can run its own code. Only open decks you trust. LastPixel never sends your deck anywhere.</span><button id="bTrust" type="button" data-tip="Hide this note">OK</button></div>
+      <div id="busy" class="busy" hidden></div>
+    </section>
+    <aside id="chat" aria-label="AI">
+      <div class="chead"><h2>Ask AI</h2><button id="bChatClose" class="tb" data-tip="Hide the panel" aria-label="Hide the AI panel"><svg><use href="#i-close"/></svg></button></div>
+      <p class="small muted">For bigger changes. Copy the request and paste it into your AI app (for example Claude or Codex). The AI edits the file; then press <b>Reload from disk</b>.</p>
+      <div id="ctx" class="ctx">No deck open.</div>
+      <label for="ask" class="flabel">What should the AI change?</label>
+      <textarea id="ask" rows="5" placeholder="e.g. &quot;Turn this list into a two-column table&quot;"></textarea>
+      <div class="row"><button id="bCopy">Copy request</button><button id="bSaveReq" data-tip="Write lastpixel-request.md into a folder you choose">Save as file...</button></div>
+      <details id="preview"><summary>Show the request text</summary><pre id="reqText"></pre></details>
+      <div id="adapterBox" class="abox" hidden>
+        <h3>Slides not certain</h3>
+        <p class="small" id="adapterWhy"></p>
+        <div class="row"><button id="bAskAdapter">Ask AI for an adapter</button></div>
+        <textarea id="adapterIn" rows="4" aria-label="Adapter JSON" placeholder='Paste the adapter JSON here, e.g. {"ds":1,"slides":"#root > .view","goto":{"hash":"#/{n}"}}'></textarea>
+        <div class="row"><button id="bApplyAdapter">Use this adapter</button></div>
+      </div>
+    </aside>
+  </main>
+  <footer id="sbar"><span id="sdot" class="sdot" aria-hidden="true"></span><div id="status" role="status" aria-live="polite">Ready.</div><span class="grow"></span><span id="sinfo" class="sinfo"></span><div id="zoomCtl" class="zoomctl" role="group" aria-label="Zoom" hidden><button id="bZoomOut" class="zb" data-tip="Zoom out (Ctrl+minus)" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="bZoomPct" class="zb pct" data-tip="Zoom: click for 100%, again for Fit">100%</button><button id="bZoomIn" class="zb" data-tip="Zoom in (Ctrl+plus, or Ctrl+scroll)" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button id="bZoomFit" class="zb fit" data-tip="Fit the slide to the window (Ctrl+0)" aria-pressed="true">Fit</button></div><button id="sver" class="sinfo linkish" data-tip="About LastPixel and the licences of the code and font it includes"></button></footer>
+</div>
+<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><div id="mBody"></div><div id="mBtns" class="row end"></div></div></div>
+<div id="tip" role="tooltip" hidden></div>
+<input type="file" id="inImg" accept="image/*" hidden>
+<!--SCRIPTS-->
+<!--LICENSES-->
+</body>
+</html>

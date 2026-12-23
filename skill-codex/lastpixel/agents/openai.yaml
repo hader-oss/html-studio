@@ -1,0 +1,5 @@
+interface:
+  display_name: "LastPixel"
+  short_description: "Edit a single-file HTML deck by clicking; apply the bigger edits it hands over"
+policy:
+  allow_implicit_invocation: true

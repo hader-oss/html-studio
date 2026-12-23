@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 438" width="1200" height="438" role="img" aria-labelledby="title desc">
+  <title id="title">LastPixel. Vibe code it. Then just edit it.</title>
+  <desc id="desc">Stop prompting for pixels. The x in 5x has its own resize handles.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".3">
+      <stop stop-color="#111216"/><stop offset=".62" stop-color="#1c1922"/><stop offset="1" stop-color="#28212d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2=".25">
+      <stop stop-color="#ff9db5"/><stop offset="1" stop-color="#ffb875"/>
+    </linearGradient>
+    <linearGradient id="slide" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a99ad1"/><stop offset=".38" stop-color="#df8d9e"/><stop offset=".75" stop-color="#fa9b7d"/><stop offset="1" stop-color="#ffd696"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ea7569" stop-opacity=".3"/><stop offset="1" stop-color="#d7346a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffebdf" opacity=".21"/>
+    </pattern>
+    <clipPath id="inside"><rect width="1200" height="438" rx="26"/></clipPath>
+    <clipPath id="art"><rect width="466" height="302" rx="19"/></clipPath>
+    <rect id="handle" x="-6" y="-6" width="12" height="12" rx="1" fill="#fff" stroke="#1f1925" stroke-width="2.5"/>
+  </defs>
+  <g clip-path="url(#inside)" font-family="Arial, Helvetica, sans-serif">
+    <rect width="1200" height="438" fill="url(#ink)"/>
+    <ellipse cx="950" cy="258" rx="388" ry="320" fill="url(#glow)"/>
+    <rect x="584" width="620" height="440" fill="url(#dots)"/>
+    <g transform="translate(53 43) scale(.4)"><mask id="s"><path fill="#fff" d="M0 0h200v200H0z"/><path d="M34 36h82v13H34zM34 60h30v9H34z"/><path stroke="#000" stroke-width="14" d="M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z"/></mask><mask id="sh"><path fill="#fff" d="M0 0h200v200H0z"/><path d="M111.5 121.5h4.5v25.5h-4.5zM129 130h4.5v17h-4.5z"/></mask><rect x="14" y="16" width="172" height="116" rx="6" fill="#f1f1ef" mask="url(#s)"/><path fill="#d0021b" d="M88 62H105V104.5H130.5V113H147.5V121.5H156V172.5H147.5V189.5H88V172.5H79.5V164H71V155.5H62.5V147H54V130H71V138.5H79.5V147H88Z" mask="url(#sh)"/></g>
+    <text fill="#fcfbf9" x="141" y="89.4" font-size="56" font-weight="700" letter-spacing="-3.07">LastPixel</text>
+    <text fill="#c4bfc7" x="145.6" y="115.8" font-size="16.8">Vibe code it. Then just edit it.</text>
+    <g font-size="82" font-weight="700" letter-spacing="-4.5" fill="#fcfbf9">
+      <text x="54" y="243" textLength="553" lengthAdjust="spacingAndGlyphs">Stop prompting</text>
+      <text x="54" y="331">for <tspan fill="url(#accent)">pixels.</tspan></text>
+    </g>
+    <g transform="translate(660 51) rotate(-5 233 151)">
+      <rect width="466" height="302" rx="19" x="12" y="20" fill="#08060b" opacity=".27"/>
+      <g clip-path="url(#art)">
+        <rect width="466" height="302" fill="url(#slide)"/>
+        <g fill="none" stroke="#fffaf4" stroke-width="1.4" opacity=".38">
+          <circle cx="300" cy="176" r="54"/>
+          <circle cx="300" cy="176" r="75"/>
+          <circle cx="300" cy="176" r="96"/>
+          <circle cx="300" cy="176" r="117"/>
+          <circle cx="300" cy="176" r="138"/>
+          <circle cx="300" cy="176" r="159"/>
+          <circle cx="300" cy="176" r="180"/>
+          <circle cx="300" cy="176" r="201"/>
+          <circle cx="300" cy="176" r="222"/>
+          <circle cx="300" cy="176" r="243"/>
+          <circle cx="300" cy="176" r="264"/>
+          <circle cx="300" cy="176" r="285"/>
+          <circle cx="300" cy="176" r="306"/>
+          <circle cx="300" cy="176" r="327"/>
+          <circle cx="300" cy="176" r="348"/>
+        </g>
+        <g font-weight="700" fill="#fffdfa">
+          <text x="88" y="231" font-size="244" letter-spacing="-16">5</text>
+          <text x="231" y="231" font-size="180">x</text>
+        </g>
+        <rect x="224" y="124" width="118" height="116" stroke="#1f1925" fill="none" stroke-width="2.5"/>
+        <use href="#handle" x="224" y="124"/><use href="#handle" x="342" y="124"/>
+        <use href="#handle" x="224" y="240"/><use href="#handle" x="342" y="240"/>
+      </g>
+      <rect width="466" height="302" rx="19" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+    </g>
+    <g transform="translate(1015 290) rotate(-11)">
+      <path d="M0 0 55 46 32 47 46 75 32 82 18 52 0 70Z" fill="#121216" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(715 317)">
+      <rect x="0" y="8" width="280" height="62" rx="18" fill="#130813" opacity=".22"/>
+      <rect width="280" height="62" rx="18" fill="#fffdfa"/>
+      <g fill="#222026" font-size="25" text-anchor="middle">
+        <text x="32" y="40" font-weight="700">B</text>
+        <text x="76" y="40" font-family="Georgia, serif" font-style="italic">I</text>
+        <text x="119" y="39" font-size="23">U</text>
+        <text x="228" y="38" font-size="25">A</text>
+      </g>
+      <path d="M110 44H128 M143 13V49 M161 22H191 M161 31H182 M161 40H191" fill="none" stroke="#272630" stroke-width="2.5"/>
+      <path d="M216 44H240" stroke="#d0021b" stroke-width="5"/>
+      <path d="m249 28 6 6 6-6" stroke="#272630" stroke-width="2.4" fill="none"/>
+    </g>
+  </g>
+</svg>

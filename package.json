@@ -1,0 +1,18 @@
+{
+  "name": "lastpixel",
+  "version": "2.3.0",
+  "description": "Edit self-contained HTML slide decks in place. The built lastpixel.html needs no Node; these tools build and test it.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/asks.mjs && node test/bars.mjs && node test/colours.mjs && node test/copies.mjs && node test/count.mjs && node test/groups.mjs && node test/hold.mjs && node test/live.mjs && node test/shapes.mjs && node test/signs-more.mjs && node test/signs.mjs && node test/steps.mjs && node test/text.mjs && node test/touch.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "esbuild": "^0.28.2",
+    "parse5": "^8.1.1",
+    "playwright": "^1.66.1"
+  }
+}
