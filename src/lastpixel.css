@@ -38,7 +38,7 @@ button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6
 #app{display:flex;flex-direction:column;height:100%}
 #bar{display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3);height:56px;background:var(--ground);border-bottom:1px solid var(--hair);flex:none;position:relative;z-index:5}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.011em;margin-right:var(--s3);color:var(--ink);white-space:nowrap}
-.brand .logo{width:22px;height:22px;position:relative;top:3.75px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.brand .logo{width:24px;height:24px;position:relative;top:1px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
 .tgroup{display:flex;gap:2px;align-items:center}
 .tb{background:transparent;padding:0 10px;color:var(--ink-muted)}
 .tb:hover:not(:disabled){background:var(--hover);color:var(--ink)}
@@ -163,7 +163,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .esamples small{color:var(--ink-muted);font-weight:400;font-size:var(--step--1)}
 @media (max-height:960px){.empty{padding:var(--s2) var(--s3)}.ecard{padding:var(--s4) var(--s4) var(--s3);max-width:640px}.ecard p{margin-bottom:var(--s3)}.ecard .big{height:38px}.esamples{margin-top:var(--s3)}.esamples button{min-height:0;padding:3px var(--s2)}.ecard .tips{margin:var(--s3) 0 var(--s2);gap:0}}
 .empty.drag .ecard{outline:2px dashed var(--interactive);outline-offset:8px}
-.fallback{display:block;margin-top:var(--s2);color:var(--ink-muted)}
 .busy{position:absolute;left:50%;top:var(--s3);transform:translateX(-50%);background:var(--ink);color:var(--on-ink);padding:8px 16px 8px 36px;border-radius:999px;font-size:var(--step--1);z-index:4}
 .busy::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-7px;border:1.5px solid color-mix(in srgb,var(--on-ink) 30%,transparent);border-top-color:var(--on-ink);border-radius:50%;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -180,11 +179,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .ctx code{font:500 12px/1.4 var(--font);color:var(--ink)}
 .ctx .warnline{color:var(--ink);font-weight:500}
 .elist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
-.eitem{display:flex;align-items:center;gap:8px;color:var(--ink-muted)}
-.eitem .emark{width:6px;height:6px;border-radius:50%;background:var(--ink-muted);flex:none}
-.eitem .edrop{margin-left:auto;flex:none;font:inherit;font-size:11px;line-height:1.4;padding:1px 7px;background:transparent;color:var(--ink-muted);border:1px solid currentColor;border-radius:4px;cursor:pointer}
-.eitem .edrop:hover,.eitem .edrop:focus-visible{color:var(--ink)}
-.eitem.forclaude{color:var(--ink)}
+.eitem{display:flex;align-items:center;gap:8px;color:var(--ink)}
 .eitem .dmark{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid var(--ink-muted);flex:none;margin:0 1px}
 .flabel{font-size:var(--step--1);font-weight:600;color:var(--ink);margin-bottom:-6px}
 textarea{width:100%;font:var(--step-0)/1.5 var(--font);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-ctl);resize:vertical;color:var(--ink);background:var(--ground)}
@@ -298,7 +293,7 @@ button:active:not(:disabled){transform:none}
 body.railDrag{cursor:col-resize;user-select:none}
 body.railDrag iframe{pointer-events:none}
 #bar #bRail.on{color:var(--ink)}
-@media (max-width:639.98px),(max-height:499.98px){#railGrip{display:none}#app #bar .brand span{display:none}#app #bar .brand .logo{display:block}#app #bar .brand{margin-right:2px}}
+@media (max-width:639.98px),(max-height:499.98px){#railGrip{display:none}#app #bar .brand span{display:none}#app #bar .brand{margin-right:2px}}
 @media (prefers-reduced-motion:reduce){#railGrip::after{transition:none}}
 .zoomctl{display:flex;align-items:center;gap:2px;flex:none}
 .zoomctl .zb{height:26px;min-width:26px;padding:0 6px;border-radius:var(--r-ctl);background:transparent;color:var(--ink-muted);font-size:var(--step--1);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center}
@@ -312,7 +307,7 @@ body.railDrag iframe{pointer-events:none}
 #bar #bText,#bar #bBold,#bar #bItal,#bar #bUnder{display:none!important}
 #bar .brand span{font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--ink-muted);white-space:nowrap}
 #bar.f1 .brand span{display:inline}
-#bar .brand .logo{display:none;flex:none}#bar.f6 .brand span{display:none}#bar.f6 .brand .logo{display:block}
+#bar .brand .logo{flex:none}#bar.f6 .brand span{display:none}
 @keyframes dsFlash{0%,100%{background:var(--ground)}30%,70%{background:color-mix(in srgb,var(--ink) 16%,var(--ground))}}
 #sbar.flash{animation:dsFlash .6s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){#sbar.flash{animation:none;outline:2px solid var(--ink);outline-offset:-2px}}

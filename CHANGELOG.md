@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.2
+
+- The Ask AI box no longer lists every edit. It says how many are not baked yet and what is waiting for the AI; undo and redo take you through the edits.
+- The logo sits beside the name in the top bar, at every window width.
+- The start card has one button. A second way to choose the file shows only when the browser's file window does not open.
+- Fixed: the outline of the Ask AI box was cut off at its left and right sides.
+- The slide number in the Ask AI panel is always written as a number.
+
 ## 2.3.1
 
 - Fixed: in a deck with very long or broken code, deleting, moving or copying a slide could freeze the editor for several seconds. It no longer waits.

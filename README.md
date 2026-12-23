@@ -13,7 +13,7 @@
   <img src="docs/media/numbers-light.svg" alt="About 99% faster than Claude (I hope). 0 AI tokens per manual edit.">
 </picture>
 
-https://github.com/user-attachments/assets/baa88138-937b-4017-a182-ae97725c3847
+https://github.com/user-attachments/assets/95b15339-542d-4bde-96fc-36e7935904b9
 
 ## Ways to edit
 

@@ -39,7 +39,7 @@ const CSS = '#partMenu{min-width:236px}' +
   '.xsec.fold .xh .chev{transform:rotate(-90deg)}'
   + '.xwrap{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows var(--base) var(--ease),opacity var(--base) var(--ease)}' +
   '.xsec.fold .xwrap{grid-template-rows:0fr;opacity:0}' +
-  '.xin{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:12px}'
+  '.xin{overflow:hidden;min-height:0;margin:0 -6px;padding:0 6px;display:flex;flex-direction:column;gap:12px}'
   + '.xsec.xctx{display:grid;grid-template-rows:auto 1fr;transition:grid-template-rows var(--base) var(--ease),opacity var(--base) var(--ease),padding var(--base) var(--ease),border-color var(--base) var(--ease)}' +
   '.xsec.xctx.off{grid-template-rows:0fr 0fr;opacity:0;padding:0;border-color:transparent;overflow:hidden}' +
   '.xsec.xctx>*{min-height:0;overflow:hidden}'

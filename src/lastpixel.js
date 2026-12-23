@@ -215,12 +215,17 @@ const baseName = n => n.replace(/\.(html?|xhtml)$/i, '');
 async function pickAndOpen() {
   if (window.showOpenFilePicker) {
     let h;
+    const asked = performance.now();
     try {
       [h] = await window.showOpenFilePicker(
         { types: [{ description: 'HTML deck', accept: { 'text/html': ['.html', '.htm'] } }] });
     } catch (e) {
-      if (e.name !== 'AbortError')
-        status('The file picker did not open (' + e.message + '). Use the file field instead.', 'warn');
+      // Nobody cancels a window this fast: it never opened.
+      if (e.name !== 'AbortError' || performance.now() - asked < 300) {
+        $('bOpen3').hidden = false;
+        status('The file window did not open. Choose the file another way, or drop it on this page.', 'warn',
+          [['Choose the file', () => $('inFile').click()]]);
+      }
       return;
     }
     return openHandle(h);
@@ -6074,51 +6079,21 @@ function buildRequest(words, el, extra) {
 
 const askKey = () => A.name + '#' + A.cur + '#' + A.loads;
 
-function editList() {
+function waitingList() {
   const fc = A.forClaude ? [...A.forClaude.entries()] : [];
-  if (!A.hist.length && !fc.length) return '';
+  if (!fc.length) return '';
   const what = k => {
-    try { return what0(k); } catch (e) { hush('edit list', e); return 'A part'; }
+    try { return what0(k); } catch (e) { hush('waiting list', e); return 'A part'; }
   }, what0 = k => typeof k === 'string'
     ? (k === 'slides' ? 'Slide links and counters' : k === 'colour' ? 'A colour' : 'A change') : k &&
     k.nodeType === 1 ? partWord(k)[0].toUpperCase() + partWord(k).slice(1) +
     (k.textContent && k.textContent.trim() ? ' "' + wordsOf(k).slice(0, 24) + '"' : '') : 'A part';
-  const base = A.hist.length - Math.min(12, A.hist.length);
-  const editName = h => h.allTiles ? h.label + ', whole deck' : h.slideOp
-    ? (h.slideDel || h.to == null ? h.label : h.label + ' ' + (h.back + 1) +
-        (h.slideDup ? '' : ' to place ' + (h.to + 1))) : h.label +
-        (h.slide >= 0 && A.det && A.det.count > 1 ? ', slide ' + (h.slide + 1) : '');
-  const rows = A.hist.slice(-12).map((h, i) => '<li class="eitem"><span class="emark" aria-hidden="true"></span>' +
-      escHtml(editName(h)) + ' <button type="button" class="edrop" data-drop="' + (base + i) +
-      '" title="Take this one edit out; the others stay" aria-label="Remove this edit: ' + escHtml(h.label) +
-      '">Remove</button></li>')
-      .concat(fc.map(([k, v]) => '<li class="eitem forclaude" title="' +
+  return '<ul class="elist" aria-label="Waiting for AI">' +
+    fc.map(([k, v]) => '<li class="eitem forclaude" title="' +
           escHtml('Waiting for AI: ' + v +
               '. AI can make this change in the file; after that, press Reload from disk.') +
-              '"><span class="dmark" aria-label="for AI"></span>' + escHtml(what(k)) + ': for AI</li>'));
-  return '<ul class="elist" aria-label="Edits">' +
-    (A.hist.length > 12 ? '<li class="eitem">' + (A.hist.length - 12) + ' earlier edits</li>' : '') +
-    rows.join('') + '</ul>';
+              '"><span class="dmark" aria-label="for AI"></span>' + escHtml(what(k)) + ': for AI</li>').join('') + '</ul>';
 }
-
-function removeOneEdit(i) {
-  const h = A.hist[i];
-  if (!h || A.editing || A.baking) return null;
-  const d = dropEdit(h);
-  A.lastDrop = d;
-  if (d.ok)
-    status('Removed one edit: ' + h.label + '. Your other edits are kept.');
-  else
-    status('Not removed: ' + d.why + '. Undo goes back through the newer edits to it (Ctrl+Z), or ask AI.', 'warn',
-      [undoWords(i)]);
-  renderChatContext();
-  return d;
-}
-
-document.addEventListener('click', e => {
-  const b = e.target && e.target.closest && e.target.closest('button[data-drop]');
-  if (b) removeOneEdit(+b.getAttribute('data-drop'));
-});
 
 function renderChatContext() {
   if (RL) RL.forDeck(A.name);
@@ -6134,14 +6109,14 @@ function renderChatContext() {
   }
   const D = describe(A.sel);
   ctx.innerHTML = '<b>' + escHtml(A.name) + '</b>' +
-    (A.det && A.det.count ? ', slide ' + (A.cur + 1) + ' of ' + +A.det.count : '') + '<br>' +
+    (A.det && A.det.count ? ', slide ' + (+A.cur + 1) + ' of ' + +A.det.count : '') + '<br>' +
     (A.sel ? 'Selected: ' + partWord(A.sel) +
         (D && D.kind === 'script'
             ? (FX && FX.owns(A.sel) ? ' (new text box, not baked yet)' : ' (made by a script)') : '')
             : 'Nothing selected: the request is about the slide or deck.') +
             (A.hist.length ? '<br><span class="warnline">' + plural(A.hist.length, 'edit') +
                 ' not baked: bake first so the AI sees ' + (A.hist.length === 1 ? 'it' : 'them') + '.</span>'
-                : '') + editList();
+                : '') + waitingList();
   {
     const rt = $('reqText'), v = buildRequest($('ask').value, A.sel, A.pendingExtra);
     let held = false;
@@ -6509,6 +6484,7 @@ $('bar').addEventListener('click', e => {
   }
 });
 $('bOpen').onclick = pickAndOpen;
+$('bOpen3').onclick = () => $('inFile').click();
 $('inFile').onchange = e => {
   const f = e.target.files[0];
   if (f) openFile(f);
@@ -6867,7 +6843,6 @@ DK = datakit({
 });
 DSAPI.dk = DK;
 DSAPI.dropEdit = dropEdit;
-DSAPI.removeOneEdit = removeOneEdit;
 X2 = extras({
   gr: () => GR,
   lo: () => LO,

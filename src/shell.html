@@ -87,11 +87,11 @@
         <div class="ecard">
           <h1>Edit an HTML deck</h1>
           <p>Open a self-contained HTML deck, or drop the file here.</p>
-          <div class="row"><button id="bOpen2" class="primary big"><svg><use href="#i-open"/></svg><span>Open a deck</span></button></div>
+          <div class="row"><button id="bOpen2" class="primary big"><svg><use href="#i-open"/></svg><span>Open a deck</span></button><button id="bOpen3" class="big" hidden>Choose the file</button></div>
           <div id="emptySamples" class="esamples" hidden></div>
           <ul class="tips small"><li><b>Click</b> to select, <b>double-click</b> to type</li><li><b>Drag</b> to move (Alt: no snapping), pull a <b>handle</b> to resize or rotate</li><li><b>Bake</b> writes your edits into the file</li></ul>
           <p class="small muted">LastPixel sends nothing off this computer (the deck's own scripts and links may). Only open decks you trust.</p>
-          <label class="small fallback">No file dialog? Pick the file here: <input type="file" id="inFile" accept=".html,.htm,text/html"></label>
+          <input type="file" id="inFile" accept=".html,.htm,text/html" aria-label="Choose a deck" hidden>
         </div>
       </div>
       <div id="trust" role="status" aria-live="polite" hidden><span>This deck can run its own code. Only open decks you trust. LastPixel never sends your deck anywhere.</span><button id="bTrust" type="button" data-tip="Hide this note">OK</button></div>
